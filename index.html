@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Levin R. Seraspi — Computer Engineering Portfolio</title>
+<meta name="claude:search" content="Personal developer portfolio for Levin R. Seraspi, a third-year BS Computer Engineering student at Pamantasan ng Lungsod ng Maynila. Sections cover an intro, education timeline, skills grid, project cards and contact links. Minimal, terminal-inspired look with monospace accents and a light and dark toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f8;--surface:#ffffff;--ink:#14181d;--muted:#58626d;--line:#dde2e6;--accent:#0b6b62;--accent-soft:#e0f1ee;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d1117;--surface:#141a22;--ink:#e6eaee;--muted:#98a3ae;--line:#26303b;--accent:#5fd3c4;--accent-soft:#12302d;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0d1117;--surface:#141a22;--ink:#e6eaee;--muted:#98a3ae;--line:#26303b;--accent:#5fd3c4;--accent-soft:#12302d;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.modal-open{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
+.mono{font-family:var(--mono)}
+
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:1rem}
+.brand{font-family:var(--sans);font-size:.95rem;font-weight:600;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:.82rem}
+.nav ul a{text-decoration:none;color:var(--muted);padding:.25rem 0;border-bottom:1px solid transparent;transition:color .25s ease,border-color .25s ease}
+.nav ul a:hover,.nav ul a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.toggle{font-family:var(--mono);font-size:.78rem;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem;cursor:pointer}
+.toggle:hover{border-color:var(--accent)}
+@media (max-width:640px){.nav .wrap{min-height:64px}.nav ul{gap:.65rem;font-size:.72rem}.brand{font-size:.78rem}.toggle{font-size:.72rem}}
+@media (max-width:460px){.nav ul{display:none}}
+
+section{padding:4.5rem 0;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+main section[id]:not(#intro){padding-top:5.5rem;padding-bottom:5.5rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+h2{font-family:var(--sans);font-weight:600;font-size:1.15rem;color:var(--accent);margin:0 0 1.5rem;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,7vw,4.25rem);line-height:1.08;font-weight:600;letter-spacing:-.035em;margin:.75rem 0 1.25rem}
+h3{font-size:1.08rem;line-height:1.35;font-weight:600;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+
+#intro{min-height:calc(70vh - 64px);display:flex;flex-direction:column;justify-content:center;padding-top:3.5rem;padding-bottom:4.5rem}
+#intro .intro-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:center;gap:3rem}
+#intro .intro-photo{width:280px;height:380px;object-fit:contain;object-position:center bottom;border:0;border-radius:0;filter:drop-shadow(0 18px 28px rgba(11,107,98,.16));-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%)}
+#intro .prompt,#intro h1,#intro .lede,#intro .cta,#intro .intro-photo{opacity:0;animation:fade-up .75s ease forwards}
+#intro h1{animation-delay:.08s}
+#intro .lede{animation-delay:.16s}
+#intro .cta{animation-delay:.24s}
+#intro .intro-photo{animation-delay:.12s}
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.prompt{font-family:var(--mono);font-size:.88rem;color:var(--muted);margin:0}
+.prompt b{color:var(--accent);font-weight:500}
+.cursor{display:inline-block;width:.6ch;height:1.05em;background:var(--accent);vertical-align:text-bottom;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:39rem;font-size:1.12rem;line-height:1.75;color:var(--muted)}
+.lede strong{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{font-family:var(--mono);font-size:.85rem;text-decoration:none;padding:.6rem 1rem;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding-bottom:1.25rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:calc(-1.5rem - 5px);top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.when{font-family:var(--mono);font-size:.78rem;line-height:1.5;color:var(--muted);margin:0 0 .25rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1rem 0 0;padding:0}
+.tags li{font-family:var(--mono);font-size:.78rem;padding:.2rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding-bottom:.2rem}
+.tags li::before{display:none}
+
+.grid{display:grid;gap:1.25rem;list-style:none;margin:0;padding:0}
+.skills{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.skills li{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:1.25rem 1.25rem;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.skills li:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.skills .name{font-family:var(--sans);font-weight:600;font-size:1rem;margin:0 0 .35rem;color:var(--accent)}
+.skills p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.65}
+
+.projects{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:1.35rem;text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.10)}
+.card p{color:var(--muted);font-size:.92rem;line-height:1.65;flex:1}
+.stack{font-family:var(--mono);font-size:.72rem;line-height:1.5;color:var(--accent);margin:0}
+
+.contact a.big{font-size:clamp(.95rem,2.5vw,1.25rem);line-height:1.5;font-weight:500;letter-spacing:-.01em;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;overflow-wrap:anywhere}
+.contact > p:last-of-type{margin-bottom:1.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;margin:1.8rem 0 0;padding:0}
+.links a{display:inline-block;font-family:var(--mono);font-size:.85rem;text-decoration:none;padding:.5rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.links a{transition:transform .25s ease,border-color .25s ease,color .25s ease}
+.links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+.btn{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.project-button{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.project-button h3{margin-top:0}
+.project-modal{width:min(1100px,calc(100% - 2rem));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.lightbox-modal{overflow:hidden}
+.project-modal::backdrop{background:rgba(5,10,15,.72);backdrop-filter:blur(6px)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+.modal-header h3{margin:0;font-family:var(--mono)}
+.modal-close{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:.35rem .65rem;font-family:var(--mono);cursor:pointer}
+.modal-tabs{display:flex;gap:.5rem;padding:1rem 1rem 0}
+.modal-tab{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);padding:.45rem .85rem;font-family:var(--mono);font-size:.82rem;cursor:pointer}
+.modal-tab.is-active{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.modal-content{display:block;padding:1rem}
+.modal-panel{display:none}
+.modal-panel.is-active{display:block}
+.modal-panel video,.modal-panel iframe{display:block;width:100%;height:min(65vh,600px);border:1px solid var(--line);border-radius:6px;background:#fff}
+.modal-panel iframe{background:var(--surface)}
+.pdf-status{padding:1.5rem;text-align:center;color:var(--muted)}
+.gallery-modal{width:min(1000px,calc(100% - 2rem))}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1rem}
+.gallery-grid img{display:block;width:100%;height:260px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:zoom-in;transition:transform .25s ease,border-color .25s ease}
+.gallery-grid img:hover{transform:scale(1.02);border-color:var(--accent)}
+.lightbox-modal{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:rgba(5,10,15,.96)}
+.lightbox-modal::backdrop{background:rgba(5,10,15,.96)}
+.lightbox-modal .modal-header{position:absolute;z-index:2;right:0;left:0;border:0;background:linear-gradient(to bottom,rgba(5,10,15,.9),transparent)}
+.lightbox-modal .modal-close{background:rgba(20,26,34,.9);color:#fff;border-color:rgba(255,255,255,.25)}
+.lightbox-modal img{display:block;width:auto;height:auto;max-width:100vw;max-height:100vh;margin:auto;object-fit:contain}
+.lightbox-nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(20,26,34,.82);color:#fff;font-size:1.35rem;cursor:pointer}
+.lightbox-prev{left:1rem}
+.lightbox-next{right:1rem}
+@media (max-width:760px){.gallery-grid{grid-template-columns:1fr}.gallery-grid img{height:auto}}
+@media (max-width:760px){.modal-panel video,.modal-panel iframe{height:60vh}}
+
+footer{margin-top:3rem;border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-top:1.8rem;padding-bottom:1.8rem;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+footer p{margin:0}
+.footer-name{color:var(--ink);font-weight:500}
+.footer-nav{display:flex;gap:1.2rem}
+.footer-nav a{text-decoration:none;transition:color .25s ease}
+.footer-nav a:hover{color:var(--accent)}
+@media (max-width:640px){footer .wrap{align-items:flex-start;flex-direction:column;gap:.7rem}.footer-nav{flex-wrap:wrap}}
+@media (max-width:640px){
+  body{font-size:.95rem}
+  h1{font-size:clamp(2.2rem,12vw,3.2rem)}
+  h2{font-size:1.05rem}
+  .lede{font-size:1.02rem}
+  .nav ul{display:none}
+  #intro .intro-layout{grid-template-columns:1fr;gap:1.5rem}
+  #intro .intro-photo{width:min(280px,80vw);height:330px;grid-row:1;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}.reveal{opacity:1;transform:none;transition:none}#intro .prompt,#intro h1,#intro .lede,#intro .cta,#intro .intro-photo{opacity:1;transform:none;animation:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#intro" aria-label="Back to top"><span>dashboard</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#education">education</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="intro" aria-labelledby="name">
+    <div class="intro-layout">
+      <div>
+        <p class="prompt"><b>leb</b><span class="cursor" aria-hidden="true"></span></p>
+        <h1 id="name">Levin R. Seraspi</h1>
+        <p class="lede">Hi, I’m Levin, a 21-year-old third-year Computer Engineering student at <strong>Pamantasan ng Lungsod ng Maynila</strong>. I enjoy troubleshooting problems and turning ideas into working prototypes. I approach my work analytically, collaborate well with teammates, and keep learning new technologies so I can build solutions that are practical and logical.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <img class="intro-photo" src="IMG_6778.jpg" alt="Portrait of Levin R. Seraspi">
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education Background</h2>
+    <ol class="timeline">
+      <li>
+        <p class="when">2024 - Present · 3rd Year</p>
+        <h3>Pamantasan ng Lungsod ng Maynila</h3>
+        <p>Bachelor of Science in Computer Engineering</p>
+      </li>
+      <li>
+        <p class="when">2018 - 2024</p>
+        <h3>Aklan Valley High School</h3>
+        <p>Junior High School - Senior High School</p>
+      </li>
+      <li>
+        <p class="when">2016 - 2018</p>
+        <h3>Aklan Learning Center</h3>
+        <p>Elementary</p>
+      </li>
+      <li>
+        <p class="when">2012 - 2015</p>
+        <h3>Infant Jesus Academy</h3>
+        <p>Elementary</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <ul class="grid skills">
+      <li><p class="name">Analytical Thinking</p><p>Evaluating information to make informed decisions.</p></li>
+      <li><p class="name">Communication &amp; Teamwork</p><p>Collaborating clearly and effectively with others.</p></li>
+      <li><p class="name">Continuous Learning</p><p>Improving knowledge and adapting to new technologies.</p></li>
+      <li><p class="name">Problem-Solving</p><p>Approaching challenges with practical and logical solutions.</p></li>
+      <li><p class="name">Prototyping</p><p>Building prototypes to test and improve ideas.</p></li>
+      <li><p class="name">Troubleshooting</p><p>Diagnosing issues and identifying effective solutions.</p></li>
+    </ul>
+  </section>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Projects</h2>
+    <ul class="grid projects">
+      <li>
+        <a class="card" href="https://github.com/AL1STARR/DARTS" target="_blank" rel="noopener noreferrer" aria-label="DARTS project">
+          <h3>DARTS</h3>
+          <p>Document Archiving and Release Tracking System that records, stores and tracks the release of documents.</p>
+          <p class="stack">Laravel · MySQL</p>
+        </a>
+      </li>
+      <li>
+        <button class="card project-button" type="button" data-project-modal="laundry-modal" aria-haspopup="dialog" aria-label="Open segregation laundry robot research paper and video">
+          <h3>Designing a Segregation Laundry Robot for Domestic Workers</h3>
+          <p>A prototype laundry-sorting robot using the TCS3200 color sensor to automate clothing segregation by color. It was evaluated for accuracy, sorting performance, reliability, and operation under different lighting and distances.</p>
+          <p class="stack">TCS3200 · Robotics · Sensor Automation</p>
+        </button>
+      </li>
+      <li>
+        <button class="card project-button" type="button" data-project-modal="pupatrol-modal" aria-haspopup="dialog" aria-label="View Pupatrol project pictures">
+          <h3>Pupatrol: A Stagnant Water-Based Dengue Vector Control System</h3>
+          <p>Pupatrol detects standing water and estimates mosquito breeding-cycle progression using ultrasonic, temperature, and turbidity sensors. It prioritizes stagnant-water sites through risk tiers and alerts communities before larvae mature into adult mosquitoes.</p>
+          <p class="stack">Arduino Uno · HC-SR04 · DS18B20 · SEN0189 · DS3231</p>
+        </button>
+      </li>
+      <li>
+        <a class="card" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7760098" target="_blank" rel="noopener noreferrer" aria-label="Shamed Without Trial: A Kantian Ethics Critique of Public Shaming on Filipino Social Media">
+          <h3>Shamed Without Trial: A Kantian Ethics Critique of Public Shaming on Filipino Social Media</h3>
+          <p>A Kantian ethics critique examining public shaming practices on Filipino social media and their impact on human dignity.</p>
+          <p class="stack">Research · Ethics · Social Media</p>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>Open to internships, collaborations and questions about my projects.</p>
+    <p>
+      <a class="big" href="mailto:seraspilevin11@gmail.com">seraspilevin11@gmail.com</a><br>
+      <a class="big" href="mailto:lrseraspi2024@plm.edu.ph">lrseraspi2024@plm.edu.ph</a><br>
+      <a class="big" href="tel:+639294257908">+63 9294257908</a>
+    </p>
+    <ul class="links">
+      <li><a href="https://www.facebook.com/lebb011" target="_blank" rel="me noopener noreferrer">Facebook</a></li>
+      <li><a href="https://github.com/lebb01" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.instagram.com/lebb_011/" target="_blank" rel="me noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/levinseraspi001/" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </section>
+</main>
+
+<dialog class="project-modal gallery-modal" id="pupatrol-modal" aria-labelledby="pupatrol-modal-title">
+  <div class="modal-header">
+    <h3 id="pupatrol-modal-title">Pupatrol Project Pictures</h3>
+    <button class="modal-close" type="button" aria-label="Close project pictures">Close</button>
+  </div>
+  <div class="gallery-grid">
+    <img src="Pupatol/Copy of [000717].JPG" alt="Pupatrol project prototype" loading="lazy">
+    <img src="Pupatol/Copy of [000580].JPG" alt="Pupatrol sensor setup" loading="lazy">
+    <img src="Pupatol/Copy of [000539].JPG" alt="Pupatrol project display" loading="lazy">
+    <img src="Pupatol/Copy of [000529].JPG" alt="Pupatrol project testing" loading="lazy">
+    <img src="Pupatol/IMG_0015.jpg" alt="Pupatrol project photo" loading="lazy">
+    <img src="Pupatol/IMG_9992.jpg" alt="Pupatrol project photo" loading="lazy">
+    <img src="Pupatol/IMG_9994.jpg" alt="Pupatrol project photo" loading="lazy">
+    <img src="Pupatol/IMG_9995.jpg" alt="Pupatrol project photo" loading="lazy">
+    <img src="Pupatol/IMG_9997.jpg" alt="Pupatrol project photo" loading="lazy">
+    <img src="Pupatol/IMG_9999.jpg" alt="Pupatrol project photo" loading="lazy">
+  </div>
+</dialog>
+
+<dialog class="project-modal lightbox-modal" id="pupatrol-lightbox" aria-label="Full-screen project image">
+  <div class="modal-header">
+    <h3>Pupatrol Project Picture</h3>
+    <button class="modal-close" type="button" aria-label="Close full-screen picture">Close</button>
+  </div>
+  <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous picture">&#8249;</button>
+  <img id="pupatrol-lightbox-image" src="" alt="Full-screen Pupatrol project picture">
+  <button class="lightbox-nav lightbox-next" type="button" aria-label="Next picture">&#8250;</button>
+</dialog>
+
+<dialog class="project-modal" id="laundry-modal" aria-labelledby="laundry-modal-title">
+  <div class="modal-header">
+    <h3 id="laundry-modal-title">Laundry Segregation Robot</h3>
+    <button class="modal-close" type="button" aria-label="Close project details">Close</button>
+  </div>
+  <div class="modal-tabs" role="tablist" aria-label="Project resources">
+    <button class="modal-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="laundry-ppt" data-modal-tab="laundry-ppt">PowerPoint</button>
+    <button class="modal-tab" type="button" role="tab" aria-selected="false" aria-controls="laundry-pdf" data-modal-tab="laundry-pdf">Research Paper</button>
+    <button class="modal-tab" type="button" role="tab" aria-selected="false" aria-controls="laundry-video" data-modal-tab="laundry-video">Video Presentation</button>
+  </div>
+  <div class="modal-content">
+    <div class="modal-panel" id="laundry-pdf" role="tabpanel">
+      <iframe
+        id="laundry-pdf-viewer"
+        src="https://drive.google.com/file/d/12IjV95TNBP4M5V5dyB8E9kDz0lO0S0Wk/preview"
+        title="Laundry segregation robot research paper"
+        allow="fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+    </div>
+    <div class="modal-panel" id="laundry-video" role="tabpanel">
+      <video controls preload="metadata">
+        <source src="Video%20Presentation.mp4" type="video/mp4">
+        Your browser does not support the video element.
+      </video>
+    </div>
+    <div class="modal-panel is-active" id="laundry-ppt" role="tabpanel">
+      <iframe
+        src="https://drive.google.com/file/d/1steX92NkmGrIGEANLPBzJ6D48MfgTIUb/preview"
+        title="Laundry segregation robot PowerPoint presentation"
+        allow="fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <p><span class="footer-name">Levin R. Seraspi</span> · Computer Engineering · PLM</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>© <span id="year"></span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme");
+  function current(){
+    var t=root.getAttribute("data-theme");
+    if(t)return t;
+    return window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  }
+  function label(){btn.textContent=current()==="dark"?"light mode":"dark mode"}
+  try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")root.setAttribute("data-theme",s)}catch(e){}
+  label();
+  btn.addEventListener("click",function(){
+    var next=current()==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next)}catch(e){}
+    label();
+  });
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+  function syncPageScroll(){
+    var anyModalOpen=[...document.querySelectorAll("dialog")].some(function(modal){return modal.open});
+    document.body.classList.toggle("modal-open",anyModalOpen);
+  }
+  document.querySelectorAll("[data-project-modal]").forEach(function(button){
+    button.addEventListener("click",function(){
+      var modal=document.getElementById(button.getAttribute("data-project-modal"));
+      if(modal&&typeof modal.showModal==="function"){
+        modal.showModal();
+        syncPageScroll();
+      }
+    });
+  });
+  var lightbox=document.getElementById("pupatrol-lightbox");
+  var lightboxImage=document.getElementById("pupatrol-lightbox-image");
+  var galleryImages=document.querySelectorAll("#pupatrol-modal .gallery-grid img");
+  var lightboxIndex=0;
+  function showLightboxImage(index){
+    lightboxIndex=(index+galleryImages.length)%galleryImages.length;
+    var image=galleryImages[lightboxIndex];
+    lightboxImage.src=image.currentSrc||image.src;
+    lightboxImage.alt=image.alt;
+  }
+  galleryImages.forEach(function(image,index){
+    image.addEventListener("click",function(){
+      showLightboxImage(index);
+      lightbox.showModal();
+      syncPageScroll();
+    });
+  });
+  var previousButton=lightbox.querySelector(".lightbox-prev");
+  var nextButton=lightbox.querySelector(".lightbox-next");
+  if(previousButton)previousButton.addEventListener("click",function(){
+    showLightboxImage(lightboxIndex-1);
+  });
+  if(nextButton)nextButton.addEventListener("click",function(){
+    showLightboxImage(lightboxIndex+1);
+  });
+  lightbox.addEventListener("keydown",function(event){
+    if(event.key==="ArrowLeft")showLightboxImage(lightboxIndex-1);
+    if(event.key==="ArrowRight")showLightboxImage(lightboxIndex+1);
+  });
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"){
+      document.querySelectorAll("dialog[open]").forEach(function(modal){modal.close()});
+      syncPageScroll();
+    }
+  });
+  document.querySelectorAll(".project-modal").forEach(function(modal){
+    modal.querySelector(".modal-close").addEventListener("click",function(){
+      var video=modal.querySelector("video");
+      if(video)video.pause();
+      modal.close();
+      syncPageScroll();
+    });
+    modal.querySelectorAll("[data-modal-tab]").forEach(function(tab){
+      tab.addEventListener("click",function(){
+        var selected=tab.getAttribute("data-modal-tab");
+        modal.querySelectorAll("[data-modal-tab]").forEach(function(item){
+          var active=item===tab;
+          item.classList.toggle("is-active",active);
+          item.setAttribute("aria-selected",active?"true":"false");
+        });
+        modal.querySelectorAll(".modal-panel").forEach(function(panel){
+          var active=panel.id===selected;
+          panel.classList.toggle("is-active",active);
+        });
+        var video=modal.querySelector("video");
+        if(selected==="laundry-pdf"||selected==="laundry-ppt"){
+          if(video)video.pause();
+        }
+      });
+    });
+    modal.addEventListener("click",function(event){
+      if(event.target===modal){
+        modal.close();
+        var video=modal.querySelector("video");
+        if(video)video.pause();
+        syncPageScroll();
+      }
+    });
+    modal.addEventListener("close",syncPageScroll);
+    modal.addEventListener("cancel",function(){
+      setTimeout(syncPageScroll,0);
+    });
+  });
+
+  var links=document.querySelectorAll(".nav ul a");
+  if("IntersectionObserver" in window){
+    document.querySelectorAll("main section[id]").forEach(function(s){s.classList.add("reveal")});
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      document.querySelectorAll(".timeline li,.skills li,.projects li,.links li").forEach(function(el,index){
+        el.style.opacity="0";
+        el.style.transform="translateY(18px)";
+        el.style.transition="opacity .5s ease "+(index%6)*.07+"s,transform .5s ease "+(index%6)*.07+"s";
+      });
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add("is-visible");
+          e.target.querySelectorAll(".timeline li,.skills li,.projects li,.links li").forEach(function(el){
+            el.style.opacity="1";
+            el.style.transform="translateY(0)";
+          });
+          links.forEach(function(a){a.removeAttribute("aria-current")});
+          var a=document.querySelector('.nav ul a[href="#'+e.target.id+'"]');
+          if(a)a.setAttribute("aria-current","true");
+        }
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    document.querySelectorAll("main section[id]").forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
